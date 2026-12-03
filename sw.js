@@ -1,4 +1,4 @@
-var C="maktaba-v20",AC="maktaba-audio-v1";
+var C="maktaba-v21",AC="maktaba-audio-v1";
 var CDN=["https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"];
 function isAudioHost(u){return u.hostname==="cdn.mp3quran.net"||/\.workers\.dev$/.test(u.hostname)&&/^\/a\//.test(u.pathname)}
 function isStatic(u){return u.hostname==="cdn.jsdelivr.net"&&/pdfjs-dist/.test(u.pathname)||u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com"}
@@ -20,6 +20,7 @@ self.addEventListener("fetch",function(e){var r=e.request;if(r.method!=="GET")re
  if(u.origin!==location.origin)return;
  if(/extra\.json$/.test(u.pathname)){e.respondWith(fetch(r).then(function(res){var cp=res.clone();if(res.ok)caches.open(C).then(function(c){c.put(r,cp)});return res}).catch(function(){return caches.match(r,{ignoreSearch:true})}));return}
  var nav=r.mode==="navigate";
+ if(nav||/(^|\/)(index\.html|data\/[^\/]+\.js)$/.test(u.pathname)){e.respondWith(fetch(r,{cache:"no-store"}).then(function(res){if(res&&res.ok){var cp=res.clone();caches.open(C).then(function(c){c.put(nav?"./":r,cp)})}return res}).catch(function(){return caches.open(C).then(function(c){return c.match(nav?"./":r,{ignoreSearch:true})})}));return}
  e.respondWith(caches.open(C).then(function(c){return c.match(nav?"./":r,{ignoreSearch:true}).then(function(m){
   var net=fetch(r).then(function(res){if(res&&res.ok)c.put(nav?"./":r,res.clone());return res});
   if(m){e.waitUntil(net.catch(function(){}));return m}
