@@ -1,9 +1,9 @@
-var C="maktaba-v18",AC="maktaba-audio-v1";
+var C="maktaba-v19",AC="maktaba-audio-v1";
 var CDN=["https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js","https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"];
 function isAudioHost(u){return u.hostname==="cdn.mp3quran.net"||/\.workers\.dev$/.test(u.hostname)&&/^\/a\//.test(u.pathname)}
 function isStatic(u){return u.hostname==="cdn.jsdelivr.net"&&/pdfjs-dist/.test(u.pathname)||u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com"}
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){
- var p=[c.addAll(["./","data/av.js"]).catch(function(){return c.add("./")})];
+ var p=[c.addAll(["./","data/av.js","data/d_qd.js","data/d_bio.js","data/d_proph.js","data/d_lessons.js","data/mq_cov.js"]).catch(function(){return c.add("./")})];
  CDN.forEach(function(u){p.push(fetch(u,{mode:"cors"}).then(function(r){if(r.ok)return c.put(u,r)}).catch(function(){}))});
  return Promise.all(p)}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==C&&x!==AC}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
