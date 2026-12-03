@@ -1,0 +1,19 @@
+name: build-pdf
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p books
+          base64 -d data/data/mala.b64.txt > books/ma-la-yasa-muslim-jahlahu.pdf
+          git mv data/1-awal-marra-osalli.pdf books/awal-marra-osalli.pdf
+          git rm -q data/data/mala.b64.txt
+          rm -f .github/workflows/build-pdf.yml
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "host books: awal-marra-osalli, ma-la-yasa-muslim-jahlahu"
+          git push
