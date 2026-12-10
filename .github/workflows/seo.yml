@@ -16,7 +16,7 @@ jobs:
       - name: Apply staged home page file
         run: |
           shopt -s nullglob
-          for f in *-index_new.html index_new.html; do
+          for f in *-index_new.html; do
             cp "$f" index.html
             rm -f "$f"
           done
